@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Surprise ✉️</title>
+<style>
+  :root{--bg:#fff7f2;--card:#ffffff;--accent:#ff6b6b}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,#fffefc, #fff7f2);display:flex;align-items:center;justify-content:center;padding:20px}
+  .wrap{max-width:480px;width:100%;text-align:center}
+  h1{margin:0 0 14px;font-size:1.4rem;color:#333}
+  .card{background:var(--card);padding:22px;border-radius:16px;box-shadow:0 10px 30px rgba(20,20,40,.08)}
+  .btn{display:inline-block;padding:14px 22px;border-radius:12px;background:linear-gradient(90deg,#ff7b7b,#ffb86b);color:white;font-weight:700;text-decoration:none;cursor:pointer;margin-top:12px}
+  /* envelope */
+  .stage{height:220px;display:flex;align-items:center;justify-content:center;margin-top:18px;perspective:900px}
+  .envelope{width:260px;height:160px;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.9,.3,1)}
+  .body{position:absolute;left:0;right:0;top:30px;bottom:0;background:#ffffff;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .flap{position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(180deg,#ffefef,#ffdcdc);border-top-left-radius:8px;border-top-right-radius:8px;transform-origin:50% 0%;transform:rotateX(0deg);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+  .envelope.open .flap{transform:rotateX(-180deg)}
+  .letter{width:220px;height:140px;background:linear-gradient(180deg,#fff,#fffef7);padding:18px;border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.04);transform:translateY(18px);opacity:0;transition:all .9s ease}
+  .envelope.open .letter{transform:translateY(-6px);opacity:1}
+  .msg{font-size:1rem;color:#222;line-height:1.35;text-align:left}
+  .small{font-size:.9rem;color:#666;margin-top:8px}
+  footer{font-size:.85rem;color:#666;margin-top:12px}
+  @media (max-width:420px){.envelope{width:220px;height:140px}.letter{width:190px;height:120px;padding:12px}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 id="title">A small surprise — Press the button!</h1>
+
+      <div class="stage" aria-hidden>
+        <div class="envelope" id="envelope" role="img" aria-label="Envelope surprise">
+          <div class="flap" id="flap"></div>
+          <div class="body">
+            <div class="letter" id="letter">
+              <div class="msg" id="msg">
+                <strong id="recipient">Hey!</strong><br>
+                Wishing you the happiest birthday — full of laughs, love and little surprises. You're amazing and I love you. 🎉
+                <div class="small" id="extra">Open to see more ❤️</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button class="btn" id="press">Press here</button>
+      </div>
+
+      <footer>Made with love — surprise scanner</footer>
+    </div>
+  </div>
+
+<script>
+  // Personalize through URL: ?name=Anya&msg=You+are+the+best%21&extra=Hug+soon
+  const params = new URLSearchParams(location.search);
+  if(params.has('name')){
+    document.getElementById('recipient').textContent = decodeURIComponent(params.get('name')) + '!';
+    document.getElementById('title').textContent = 'Happy Birthday, ' + decodeURIComponent(params.get('name')) + ' 🎈';
+  }
+  if(params.has('msg')) document.getElementById('msg').innerHTML = '<strong>'+ (params.has('name') ? decodeURIComponent(params.get('name'))+'!' : 'Hey!') +'</strong><br>'+ decodeURIComponent(params.get('msg')) + '<div class="small" id="extra">'+ (params.has('extra') ? decodeURIComponent(params.get('extra')) : 'Open to see more ❤️') +'</div>';
+  if(params.has('extra')) document.getElementById('extra').textContent = decodeURIComponent(params.get('extra'));
+
+  const press = document.getElementById('press');
+  const env = document.getElementById('envelope');
+
+  press.addEventListener('click', () => {
+    env.classList.add('open');
+    press.disabled = true;
+    // small confetti fallback: show a tiny popup and then reveal more text
+    setTimeout(()=> {
+      // reveal a compliment line (append)
+      const compliment = document.createElement('div');
+      compliment.style.marginTop = '8px';
+      compliment.style.fontWeight = '700';
+      compliment.textContent = "P.S. You light up my world ✨";
+      document.getElementById('msg').appendChild(compliment);
+    }, 700);
+  });
+</script>
+</body>
+</html>
